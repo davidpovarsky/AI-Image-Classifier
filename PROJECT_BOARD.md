@@ -16,6 +16,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 Useful technical discoveries, undocumented behavior, shortcuts, implementation tricks, platform behavior, or reusable knowledge discovered while working.
 
+- 2026-12-11: Vectorized class argmax preserves the detector contract while reducing decoder-only cost on frozen public outputs; see [validation](CrossPlatformImageFilter/docs/decoder-argmax-validation.md). Full-pipeline 38-frame/18-second capacity remains unproven, and the Pureline runtime pin is unchanged.
+
 ## Experiments / Investigations
 
 Things worth testing or researching before deciding whether to implement them.
