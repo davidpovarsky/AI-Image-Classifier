@@ -56,11 +56,21 @@ class YoloXDecoder:
         if not np.isfinite(output).all():
             raise InferenceError("YOLOX output contains NaN or Infinity")
 
+        # Reduce all class rows together; keep malformed empty-class errors scalar.
+        class_indices = (
+            np.argmax(output[:, 5:], axis=1)
+            if output.shape[0] and output.shape[1] > 5
+            else None
+        )
         results: list[DetectorBox] = []
-        for row in output:
+        for row_index, row in enumerate(output):
             objectness = float(row[4])
             class_scores = row[5:]
-            class_index = int(np.argmax(class_scores))
+            class_index = (
+                int(class_indices[row_index])
+                if class_indices is not None
+                else int(np.argmax(class_scores))
+            )
             confidence = objectness * float(class_scores[class_index])
             if not math.isfinite(confidence) or not 0 <= confidence <= 1:
                 raise InferenceError(f"YOLOX produced invalid confidence {confidence}")

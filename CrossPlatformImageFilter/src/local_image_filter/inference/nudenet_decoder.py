@@ -55,10 +55,20 @@ class NudeNetYoloV8Decoder:
             raise InferenceError("NudeNet output contains NaN or Infinity")
 
         scale = square_size / self.input_size
+        # Reduce all class rows together; keep malformed empty-class errors scalar.
+        class_indices = (
+            np.argmax(rows[:, 4:], axis=1)
+            if rows.shape[0] and rows.shape[1] > 4
+            else None
+        )
         results: list[DetectorBox] = []
-        for row in rows:
+        for row_index, row in enumerate(rows):
             class_scores = row[4:]
-            class_index = int(np.argmax(class_scores))
+            class_index = (
+                int(class_indices[row_index])
+                if class_indices is not None
+                else int(np.argmax(class_scores))
+            )
             confidence = float(class_scores[class_index])
             if not math.isfinite(confidence) or not 0 <= confidence <= 1:
                 raise InferenceError(f"NudeNet produced invalid confidence {confidence}")
