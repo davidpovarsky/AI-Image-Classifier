@@ -62,8 +62,30 @@ class YoloXDecoder:
             if output.shape[0] and output.shape[1] > 5
             else None
         )
+        row_indices: range | np.ndarray = range(output.shape[0])
+        if (
+            output.dtype == np.float32
+            and class_indices is not None
+            and type(self.confidence_threshold) is float
+            and math.isfinite(self.confidence_threshold)
+        ):
+            # Match scalar Python-float comparisons; keep invalid confidences
+            # in row order so the original loop still owns their errors.
+            confidences = output[
+                np.arange(output.shape[0]), class_indices + 5
+            ].astype(np.float64)
+            # Promote both factors before multiplying, as the scalar loop does.
+            confidences *= output[:, 4].astype(np.float64)
+            below_threshold = (
+                np.isfinite(confidences)
+                & (confidences >= 0)
+                & (confidences <= 1)
+                & (confidences < self.confidence_threshold)
+            )
+            row_indices = np.flatnonzero(~below_threshold)
         results: list[DetectorBox] = []
-        for row_index, row in enumerate(output):
+        for row_index in row_indices:
+            row = output[row_index]
             objectness = float(row[4])
             class_scores = row[5:]
             class_index = (

@@ -172,3 +172,93 @@ def test_clipping_and_subpixel_rejection_are_unchanged(kind):
     result = decoder(kind, rows).detect(IMAGE)
     assert len(result) == 1
     assert (result[0].x, result[0].y, result[0].width, result[0].height) == (0, 0, 0.125, 0.125)
+
+
+@pytest.mark.parametrize("kind", ["nudenet", "yolox"])
+def test_plain_float_threshold_between_adjacent_float32_values(kind):
+    below = np.float32(0.5)
+    above = np.nextafter(below, np.float32(1))
+    threshold = (float(below) + float(above)) / 2
+    rows = rows_for(kind, [[below, 0, 0], [above, 0, 0]])
+    result = decoder(kind, rows, threshold=threshold).detect(IMAGE)
+    assert [box.confidence for box in result] == [float(above)]
+
+
+def test_yolox_plain_float_threshold_uses_unrounded_product():
+    objectness, score = np.float32(0.1), np.float32(0.7)
+    exact = float(objectness) * float(score)
+    rows = rows_for("yolox", [[score, 0, 0]], objectness=[objectness])
+    assert decoder("yolox", rows, threshold=exact).detect(IMAGE)[0].confidence == exact
+    above = float(np.nextafter(exact, np.inf))
+    assert type(above) is float
+    assert decoder("yolox", rows, threshold=above).detect(IMAGE) == []
+
+
+@pytest.mark.parametrize("kind", ["nudenet", "yolox"])
+@pytest.mark.parametrize("threshold,accepted", [(float("nan"), True), (float("inf"), False), (-float("inf"), True)])
+def test_nonfinite_threshold_keeps_scalar_comparison_and_confidence_errors(kind, threshold, accepted):
+    rows = rows_for(kind, [[0.25, 0, 0]])
+    assert bool(decoder(kind, rows, threshold=threshold).detect(IMAGE)) is accepted
+    invalid = rows_for(kind, [[0.25, 0, 0], [1.25, 0, 0]])
+    with pytest.raises(InferenceError, match="invalid confidence 1.25"):
+        decoder(kind, invalid, threshold=threshold).detect(IMAGE)
+
+
+@pytest.mark.parametrize("kind", ["nudenet", "yolox"])
+def test_unusual_threshold_observes_every_scalar_comparison_in_order(kind):
+    class ObservedThreshold:
+        def __init__(self):
+            self.seen = []
+
+        def __gt__(self, confidence):
+            self.seen.append(confidence)
+            return confidence < 0.5
+
+    threshold = ObservedThreshold()
+    rows = rows_for(kind, [[0.25, 0, 0], [0.5, 0, 0], [0.75, 0, 0]])
+    result = decoder(kind, rows, threshold=threshold).detect(IMAGE)
+    assert threshold.seen == [0.25, 0.5, 0.75]
+    assert [box.confidence for box in result] == [0.75, 0.5]
+
+
+@pytest.mark.parametrize("kind", ["nudenet", "yolox"])
+@pytest.mark.parametrize("invalid", [-0.5, 1.25])
+def test_skippable_rows_do_not_hide_later_invalid_confidence(kind, invalid):
+    rows = rows_for(kind, [[0.25, 0, 0], [invalid, invalid - 0.1, invalid - 0.2]])
+    with pytest.raises(InferenceError, match=f"invalid confidence {invalid}"):
+        decoder(kind, rows).detect(IMAGE)
+
+
+@pytest.mark.parametrize("kind", ["nudenet", "yolox"])
+def test_geometry_error_precedes_later_invalid_confidence(kind):
+    class GeometryImage:
+        @property
+        def width(self):
+            raise ArithmeticError("geometry-before-later-confidence")
+
+    rows = rows_for(kind, [[0.75, 0, 0], [1.25, 0, 0]])
+    adapter = decoder(kind, rows)
+    adapter._tensor = lambda image: (np.zeros((1, 3, 1, 1), dtype=np.float32), 1)
+    with pytest.raises(ArithmeticError, match="geometry-before-later-confidence"):
+        adapter.detect(GeometryImage())
+
+
+@pytest.mark.parametrize("kind", ["nudenet", "yolox"])
+def test_global_nonfinite_validation_survives_strict_numpy_error_mode(kind):
+    rows = rows_for(kind, [[0.1, 0, 0], [0.1, 0, 0]])
+    rows[1, 0] = np.inf
+    with np.errstate(all="raise"):
+        with pytest.raises(InferenceError, match="output contains NaN or Infinity"):
+            decoder(kind, rows).detect(IMAGE)
+
+
+def test_yolox_float32_extremes_do_not_create_numpy_product_errors():
+    tiny = np.nextafter(np.float32(0), np.float32(1))
+    huge = np.float32(np.finfo(np.float32).max)
+    rows = rows_for("yolox", [[tiny, tiny, tiny]], objectness=[tiny])
+    with np.errstate(all="raise"):
+        result = decoder("yolox", rows, threshold=0.0).detect(IMAGE)
+        assert result[0].confidence == float(tiny) * float(tiny)
+        invalid = rows_for("yolox", [[huge, huge, huge]], objectness=[huge])
+        with pytest.raises(InferenceError, match="invalid confidence"):
+            decoder("yolox", invalid).detect(IMAGE)
