@@ -205,3 +205,6 @@ Senior iOS Developer | AI/ML Enthusiast
 
 ---
 
+
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
