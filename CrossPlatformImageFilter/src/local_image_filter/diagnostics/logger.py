@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -52,14 +55,41 @@ class DiagnosticsLogger:
         }
         if self.enabled:
             directory.mkdir(parents=True, exist_ok=True)
-            summary_path = directory / "image-filter-summary.json"
-            if summary_path.is_file():
-                try:
-                    loaded = json.loads(summary_path.read_text(encoding="utf-8"))
-                    if isinstance(loaded, dict):
-                        self._summary.update(loaded)
-                except (OSError, json.JSONDecodeError):
-                    pass
+            with self._directory_lock():
+                self._read_summary()
+
+    @contextmanager
+    def _directory_lock(self) -> Iterator[None]:
+        # Keep this separate lock file: event rotation and summary replacement
+        # change their inodes. Never remove it while loggers may be running.
+        with (self.directory / "image-filter.lock").open("a+b") as stream:
+            if os.name == "nt":
+                import msvcrt
+
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_LOCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                if os.name == "nt":
+                    stream.seek(0)
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+
+    def _read_summary(self) -> None:
+        summary_path = self.directory / "image-filter-summary.json"
+        if summary_path.is_file():
+            try:
+                loaded = json.loads(summary_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    self._summary.update(loaded)
+            except (OSError, json.JSONDecodeError):
+                pass
 
     def append(self, event: dict[str, Any]) -> None:
         if not self.enabled:
@@ -67,7 +97,8 @@ class DiagnosticsLogger:
         safe = _scrub(dict(event), store_urls=self.store_urls)
         safe.setdefault("timestamp", datetime.now(UTC).isoformat())
         path = self.directory / "image-filter-events.jsonl"
-        with self._lock:
+        with self._lock, self._directory_lock():
+            self._read_summary()
             if path.exists() and path.stat().st_size >= self.max_jsonl_bytes:
                 rotated = self.directory / "image-filter-events.1.jsonl"
                 if rotated.exists():
@@ -121,13 +152,22 @@ class DiagnosticsLogger:
         self._summary["cacheHitRate"] = round(hits / (total + hits), 4) if total + hits else 0.0
         self._summary["updatedAt"] = datetime.now(UTC).isoformat()
         path = self.directory / "image-filter-summary.json"
-        temporary = path.with_suffix(".json.tmp")
-        temporary.write_text(
-            json.dumps(self._summary, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
-            encoding="utf-8",
+        descriptor, name = tempfile.mkstemp(
+            prefix="image-filter-summary.", suffix=".tmp", dir=self.directory
         )
-        os.replace(temporary, path)
+        temporary = Path(name)
+        try:
+            with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+                stream.write(
+                    json.dumps(self._summary, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+                )
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
     def summary(self) -> dict[str, Any]:
         with self._lock:
+            if self.enabled:
+                with self._directory_lock():
+                    self._read_summary()
             return json.loads(json.dumps(self._summary))

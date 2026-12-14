@@ -14,6 +14,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- 2026-12-14: DiagnosticsLogger now serializes shared-directory writes and reloads the aggregate under a stable OS lock. [Validation](CrossPlatformImageFilter/docs/diagnostics-concurrency-validation.md): baseline 5 FAIL/4 PASS to candidate 9 PASS, including real 2/3/4 Linux processes; Windows/macOS NOT_RUN. No gallery50 or crash-transaction claim.
+
 Useful technical discoveries, undocumented behavior, shortcuts, implementation tricks, platform behavior, or reusable knowledge discovered while working.
 
 - 2026-12-14: MobileCLIP skips identity subtraction/division only for the exact current finite float32 profile. [Validation](CrossPlatformImageFilter/docs/mobileclip-identity-validation.md): 52 focused contracts, 59 exact observations and 80 synthetic tensor-only timing pairs passed, zero models. Median tensor process CPU 2.375→1.366ms; no gallery-speed claim.
