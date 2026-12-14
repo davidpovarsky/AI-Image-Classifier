@@ -14,6 +14,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- 2026-12-14: NudeNet now creates the final CHW float32 buffer before in-place division, removing float32 HWC intermediates. [Validation](CrossPlatformImageFilter/docs/nudenet-tensor-layout-validation.md): 109 focused contracts PASS, 48 exact synthetic timing pairs and six allocation pairs; traced peak -37.47%, preprocessing CPU -8.92%. Both inputs were already contiguous; no model/RSS/gallery speed claim. V5 Combined25 remains FAIL15,315.86/12,000 ms, and higher tiers remain stopped.
+
 - 2026-12-14 V5: Diagnostic private-key matching now handles HTTP casing and snake/hyphen aliases, and sanitizes loaded summaries without rewriting on read. [Validation](CrossPlatformImageFilter/docs/diagnostics-privacy-v5-validation.md): 15/15 current tests passed on Linux, macOS and Windows; source hashes are bound separately to original receipts. Historical JSONL and backups are untouched; arbitrary free-text content still belongs outside the diagnostic schema.
 
 - 2026-12-14: MobileCLIP now produces direct contiguous NCHW storage for the qualified identity profile. [Validation](CrossPlatformImageFilter/docs/mobileclip-native-layout-validation.md): 95 focused contracts PASS; 80 exact CPU OrtValue pairs share candidate storage (parent0/80); median traced peak -35.32%, preprocessing/handoff CPU -12.55%. No model or gallery speed claim; historical Combined50 remains FAIL.
