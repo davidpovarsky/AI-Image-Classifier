@@ -39,8 +39,13 @@ class NudeNetYoloV8Decoder:
         square = Image.new("RGB", (square_size, square_size), (0, 0, 0))
         square.paste(rgb, (0, 0))
         resized = square.resize((self.input_size, self.input_size), Image.Resampling.BILINEAR)
-        values = np.asarray(resized, dtype=np.float32) / 255.0
-        return np.ascontiguousarray(values.transpose(2, 0, 1))[None], square_size
+        # Convert straight to the final CHW float32 buffer, then normalize in
+        # place. Keep division (not reciprocal multiplication) for exact bits.
+        values = np.ascontiguousarray(
+            np.asarray(resized).transpose(2, 0, 1), dtype=np.float32
+        )
+        np.divide(values, 255.0, out=values)
+        return values[None], square_size
 
     def detect(self, image: Image.Image) -> list[DetectorBox]:
         tensor, square_size = self._tensor(image)
