@@ -56,6 +56,23 @@ def _writer(directory: str, worker: int, barrier: Any) -> None:
     (Path(directory) / f"worker-{worker}.json").write_text(json.dumps(receipt), encoding="utf-8")
 
 
+def _threaded_writers(directory: str, count: int) -> None:
+    # Keep the dependency guard about diagnostics, not modules imported by the
+    # parent test collector. The writers still contend in one process.
+    barrier = threading.Barrier(count)
+    threads = [
+        threading.Thread(target=_writer, args=(directory, index, barrier))
+        for index in range(count)
+    ]
+    for thread in threads:
+        thread.start()
+    deadline = time.monotonic() + 20
+    for thread in threads:
+        thread.join(max(0, deadline - time.monotonic()))
+    if any(thread.is_alive() for thread in threads):
+        raise RuntimeError("Diagnostics writer thread did not finish")
+
+
 class DiagnosticsLoggerTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
@@ -145,14 +162,23 @@ class DiagnosticsLoggerTests(unittest.TestCase):
 
     def test_multiple_threaded_instances_share_events_and_summary(self) -> None:
         observer = DiagnosticsLogger({}, self.directory)
-        barrier = threading.Barrier(4)
-        threads = [threading.Thread(target=_writer, args=(str(self.directory), index, barrier)) for index in range(4)]
-        for thread in threads:
-            thread.start()
-        for thread in threads:
-            thread.join(timeout=20)
-        self.assertFalse(any(thread.is_alive() for thread in threads))
-        self._verify_shared_directory(4, observer)
+        context = multiprocessing.get_context("spawn")
+        process = context.Process(target=_threaded_writers, args=(str(self.directory), 4))
+        try:
+            process.start()
+            process.join(timeout=30)
+            self.assertEqual(process.exitcode, 0)
+            self._verify_shared_directory(4, observer)
+            self.assertEqual(
+                {receipt["pid"] for receipt in self.observations["workerReceipts"]},
+                {process.pid},
+            )
+        finally:
+            if process.is_alive():
+                process.terminate()
+            if process.pid is not None:
+                process.join(timeout=2)
+                process.close()
 
     def test_rotation_keeps_one_previous_file_and_accumulated_summary(self) -> None:
         loggers = [DiagnosticsLogger({"max_jsonl_bytes": 1}, self.directory) for _ in range(2)]

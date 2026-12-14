@@ -58,3 +58,8 @@ Example:
 ## Archive
 
 Older completed/superseded items that still have historical value.
+
+
+## 2026-12-14 — V5 diagnostics test isolation
+
+Corrected the four-thread diagnostics test's collection-order dependency by running its writers together in one clean spawned process, retaining all event/summary/privacy/module-import checks and adding the single-writer-process assertion. Linux with NumPy/Pillow preloaded: 9/9 PASS; the changed case separately passed on macOS and Windows. Logger/runtime and Combined gates are unchanged. See `CrossPlatformImageFilter/docs/diagnostics-test-isolation-v5-validation.md`.
