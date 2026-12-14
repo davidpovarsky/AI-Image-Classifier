@@ -87,10 +87,8 @@ def _compare(baseline, candidate, image):
     assert type(actual) is type(expected)
     assert actual.dtype == expected.dtype
     assert actual.shape == expected.shape
-    assert actual.strides == expected.strides
     assert actual.flags.writeable == expected.flags.writeable
-    assert actual.flags.c_contiguous == expected.flags.c_contiguous
-    assert actual.flags.f_contiguous == expected.flags.f_contiguous
+    # Logical values are invariant; native/fallback layouts have separate contracts.
     assert actual.tobytes() == expected.tobytes()
     OBSERVATIONS.append({
         "kind": "tensor", "dtype": str(actual.dtype), "shape": list(actual.shape),

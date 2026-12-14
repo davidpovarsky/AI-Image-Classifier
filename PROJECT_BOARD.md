@@ -14,6 +14,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- 2026-12-14: MobileCLIP now produces direct contiguous NCHW storage for the qualified identity profile. [Validation](CrossPlatformImageFilter/docs/mobileclip-native-layout-validation.md): 95 focused contracts PASS; 80 exact CPU OrtValue pairs share candidate storage (parent0/80); median traced peak -35.32%, preprocessing/handoff CPU -12.55%. No model or gallery speed claim; historical Combined50 remains FAIL.
+
 - 2026-12-14: DiagnosticsLogger now serializes shared-directory writes and reloads the aggregate under a stable OS lock. [Validation](CrossPlatformImageFilter/docs/diagnostics-concurrency-validation.md): baseline 5 FAIL/4 PASS to candidate 9 PASS, including real 2/3/4 Linux processes; Windows/macOS NOT_RUN. No gallery50 or crash-transaction claim.
 
 Useful technical discoveries, undocumented behavior, shortcuts, implementation tricks, platform behavior, or reusable knowledge discovered while working.

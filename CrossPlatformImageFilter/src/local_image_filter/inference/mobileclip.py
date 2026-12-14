@@ -57,7 +57,6 @@ class MobileCLIPClassifier:
             method=Image.Resampling.BICUBIC,
             centering=(0.5, 0.5),
         )
-        values = np.asarray(fitted, dtype=np.float32) * self.image_scale
         # The standard MobileCLIP profile needs no normalization after scaling.
         # Recheck mutable profile arrays each time; unusual types/scales keep the
         # original arithmetic, including its dtype, warnings and error behavior.
@@ -66,15 +65,27 @@ class MobileCLIPClassifier:
             and 0.0 < self.image_scale <= 1.0
             and type(self.mean) is np.ndarray
             and type(self.std) is np.ndarray
-            and self.mean.dtype == self.std.dtype == values.dtype == np.dtype(np.float32)
+            and self.mean.dtype == self.std.dtype == np.dtype(np.float32)
             and self.mean.shape == self.std.shape == (3,)
             and np.isfinite(self.mean).all()
             and np.isfinite(self.std).all()
             and not self.mean.any()
             and np.all(self.std == 1.0)
         )
-        if not identity_normalization:
-            values = (values - self.mean) / np.maximum(self.std, 1e-12)
+        if identity_normalization:
+            # Write the scaled pixels directly into the native NCHW layout.
+            # A transposed HWC float32 view makes ORT allocate another full
+            # tensor at every call. Explicit float32 arithmetic preserves the
+            # existing scale rounding while keeping the result independent.
+            pixels = np.asarray(fitted, dtype=np.uint8)
+            values = np.empty((1, 3, self.input_size, self.input_size), dtype=np.float32)
+            np.multiply(
+                np.transpose(pixels, (2, 0, 1)), self.image_scale,
+                out=values[0], dtype=np.float32,
+            )
+            return values
+        values = np.asarray(fitted, dtype=np.float32) * self.image_scale
+        values = (values - self.mean) / np.maximum(self.std, 1e-12)
         return np.transpose(values, (2, 0, 1))[None, ...]
 
     def classify(self, image: Image.Image, person_id: str, crop_id: str) -> PersonClassification:
