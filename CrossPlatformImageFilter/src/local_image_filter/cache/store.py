@@ -39,7 +39,7 @@ class AnalysisCache:
         self.namespace = namespace
         self.policy_fingerprint = policy_fingerprint
         self.manifest_fingerprint = manifest_fingerprint
-        self._memory: OrderedDict[str, CacheEntry] = OrderedDict()
+        self._memory: OrderedDict[str, tuple[int, CacheEntry]] = OrderedDict()
         self._lock = threading.RLock()
         if enabled:
             sqlite_path.parent.mkdir(parents=True, exist_ok=True)
@@ -80,10 +80,14 @@ class AnalysisCache:
         key = self._key(content_hash)
         now = int(time.time())
         with self._lock:
-            entry = self._memory.get(key)
-            if entry:
-                self._memory.move_to_end(key)
-                return entry
+            remembered = self._memory.get(key)
+            if remembered is not None:
+                created_at, entry = remembered
+                if now - created_at <= self.ttl_seconds:
+                    self._memory.move_to_end(key)
+                    return entry
+                # Read SQLite again: another process may have refreshed this key.
+                self._memory.pop(key)
             with self._connect() as connection:
                 row = connection.execute(
                     """
@@ -121,7 +125,7 @@ class AnalysisCache:
                     "UPDATE analysis_cache_v2 SET last_accessed_at=? WHERE cache_key=?",
                     (now, key),
                 )
-                self._remember(key, entry)
+                self._remember(key, entry, int(row[0]))
                 return entry
 
     def put(self, content_hash: str, response: dict[str, Any], decision: FilterDecision) -> None:
@@ -131,7 +135,7 @@ class AnalysisCache:
         entry = CacheEntry(response=response, decision=decision)
         now = int(time.time())
         with self._lock:
-            self._remember(key, entry)
+            self._remember(key, entry, now)
             with self._connect() as connection:
                 connection.execute(
                     """
@@ -198,8 +202,8 @@ class AnalysisCache:
                 "ttlSeconds": self.ttl_seconds,
             }
 
-    def _remember(self, key: str, entry: CacheEntry) -> None:
-        self._memory[key] = entry
+    def _remember(self, key: str, entry: CacheEntry, created_at: int) -> None:
+        self._memory[key] = (created_at, entry)
         self._memory.move_to_end(key)
         while len(self._memory) > self.memory_entries:
             self._memory.popitem(last=False)
