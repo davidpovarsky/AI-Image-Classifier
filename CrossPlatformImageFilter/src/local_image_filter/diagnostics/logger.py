@@ -11,16 +11,37 @@ from pathlib import Path
 from typing import Any
 
 PRIVATE_KEYS = {
+    "apiKey",
     "authorization",
     "certificatePrivateKey",
+    "cookie",
     "cookies",
     "crops",
     "host",
     "imageBytes",
     "proxyCredentials",
+    "proxy-authorization",
     "query",
+    "set-cookie",
     "url",
+    "x-api-key",
 }
+
+
+def _normalized_private_key(key: str) -> str:
+    # Headers use case-insensitive names; event producers also use camelCase,
+    # snake_case and hyphens for the same private fields. Preserve output keys.
+    return key.strip().replace("-", "").replace("_", "").casefold()
+
+
+_NORMALIZED_PRIVATE_KEYS = frozenset(_normalized_private_key(key) for key in PRIVATE_KEYS)
+
+
+def _is_private_key(key: Any, *, store_urls: bool) -> bool:
+    if not isinstance(key, str):
+        return False
+    normalized = _normalized_private_key(key)
+    return normalized in _NORMALIZED_PRIVATE_KEYS and not (store_urls and normalized == "url")
 
 
 def _scrub(value: Any, *, store_urls: bool) -> Any:
@@ -28,7 +49,7 @@ def _scrub(value: Any, *, store_urls: bool) -> Any:
         return {
             key: _scrub(item, store_urls=store_urls)
             for key, item in value.items()
-            if key not in PRIVATE_KEYS or (store_urls and key == "url")
+            if not _is_private_key(key, store_urls=store_urls)
         }
     if isinstance(value, list):
         return [_scrub(item, store_urls=store_urls) for item in value]
@@ -87,7 +108,9 @@ class DiagnosticsLogger:
             try:
                 loaded = json.loads(summary_path.read_text(encoding="utf-8"))
                 if isinstance(loaded, dict):
-                    self._summary.update(loaded)
+                    # Do not expose or carry old private aliases into the next
+                    # summary update. Reading alone leaves the saved file intact.
+                    self._summary.update(_scrub(loaded, store_urls=self.store_urls))
             except (OSError, json.JSONDecodeError):
                 pass
 

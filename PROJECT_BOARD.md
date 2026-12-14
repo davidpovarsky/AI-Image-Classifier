@@ -14,6 +14,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- 2026-12-14 V5: Diagnostic private-key matching now handles HTTP casing and snake/hyphen aliases, and sanitizes loaded summaries without rewriting on read. [Validation](CrossPlatformImageFilter/docs/diagnostics-privacy-v5-validation.md): 15/15 current tests passed on Linux, macOS and Windows; source hashes are bound separately to original receipts. Historical JSONL and backups are untouched; arbitrary free-text content still belongs outside the diagnostic schema.
+
 - 2026-12-14: DiagnosticsLogger now serializes shared-directory writes and reloads the aggregate under a stable OS lock. [Validation](CrossPlatformImageFilter/docs/diagnostics-concurrency-validation.md): baseline 5 FAIL/4 PASS to candidate 9 PASS, including real 2/3/4 Linux processes; Windows/macOS NOT_RUN. No gallery50 or crash-transaction claim.
 
 Useful technical discoveries, undocumented behavior, shortcuts, implementation tricks, platform behavior, or reusable knowledge discovered while working.

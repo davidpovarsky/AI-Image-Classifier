@@ -5,6 +5,12 @@ They contain decisions and timings, not content. URL/host/request/header-like
 keys are recursively redacted, even when nested. Image bytes, crops, prompt
 inputs, and model tensors are never persisted.
 
+Known private keys are matched without case, underscore or hyphen differences;
+HTTP authorization, cookie and API-key headers are included. Safe field names
+and values remain unchanged. Existing summary values are sanitized in memory
+before being returned or carried into an ordinary update; reading alone does
+not rewrite saved evidence. Historical JSONL files are left intact.
+
 An event can include:
 
 ```json
@@ -45,7 +51,10 @@ Use a local filesystem and the same user/locking protocol for all writers. Do no
 remove the lock file while loggers may be active or mix older unlocked writers
 in that directory. Linux/macOS use `fcntl.flock`; Windows uses
 `msvcrt.locking` (up to ten one-second lock attempts before an error). Windows and
-macOS execution remain unverified by the Linux comparison. Network filesystems
+macOS execution were unverified by that original Linux comparison. The V5
+follow-up passed the original nine cases on both, followed by all 15 current
+concurrency and privacy cases on Linux, macOS and Windows; see
+[V5 privacy and platform validation](diagnostics-privacy-v5-validation.md). Network filesystems
 need their own locking validation. An event append and its summary update are
 not a single crash-durable transaction; previous lost counters are not rebuilt.
 See [focused concurrency validation](diagnostics-concurrency-validation.md).
