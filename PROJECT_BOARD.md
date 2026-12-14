@@ -14,8 +14,13 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- 2026-12-14: DiagnosticsLogger now serializes shared-directory writes and reloads the aggregate under a stable OS lock. [Validation](CrossPlatformImageFilter/docs/diagnostics-concurrency-validation.md): baseline 5 FAIL/4 PASS to candidate 9 PASS, including real 2/3/4 Linux processes; Windows/macOS NOT_RUN. No gallery50 or crash-transaction claim.
+
 Useful technical discoveries, undocumented behavior, shortcuts, implementation tricks, platform behavior, or reusable knowledge discovered while working.
 
+- 2026-12-14: MobileCLIP skips identity subtraction/division only for the exact current finite float32 profile. [Validation](CrossPlatformImageFilter/docs/mobileclip-identity-validation.md): 52 focused contracts, 59 exact observations and 80 synthetic tensor-only timing pairs passed, zero models. Median tensor process CPU 2.375→1.366ms; no gallery-speed claim.
+- 2026-12-13: Reuse of the decoded raster within one ordinary filter_bytes call removes the second protected-output decode. [Validation](CrossPlatformImageFilter/docs/decode-reuse-validation.md): 62 synthetic baseline/candidate contracts passed, including exact protected bytes, cache/error/lifetime behavior and foreign bound analyze receiver dispatch; zero model calls. Earlier source freezes remain NOT_RUN. Gallery25 still requires the separately gated combined measurement.
+- 2026-12-12: FP32 confidence prefilter removes only already-rejected detector rows while preserving ordered scalar errors and exact outputs. [Validation](CrossPlatformImageFilter/docs/decoder-prefilter-validation.md): 234 exact offline cases, 61 focused tests, zero model calls. Decoder replay CPU improved; Gallery25 remains FAIL12.99134s/12s pending a separately gated combined candidate.
 - 2026-12-11: Vectorized class argmax preserves the detector contract while reducing decoder-only cost on frozen public outputs; see [validation](CrossPlatformImageFilter/docs/decoder-argmax-validation.md). Full-pipeline 38-frame/18-second capacity remains unproven, and the Pureline runtime pin is unchanged.
 
 ## Experiments / Investigations

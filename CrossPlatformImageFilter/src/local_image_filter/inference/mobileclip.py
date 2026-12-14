@@ -58,7 +58,23 @@ class MobileCLIPClassifier:
             centering=(0.5, 0.5),
         )
         values = np.asarray(fitted, dtype=np.float32) * self.image_scale
-        values = (values - self.mean) / np.maximum(self.std, 1e-12)
+        # The standard MobileCLIP profile needs no normalization after scaling.
+        # Recheck mutable profile arrays each time; unusual types/scales keep the
+        # original arithmetic, including its dtype, warnings and error behavior.
+        identity_normalization = (
+            type(self.image_scale) is float
+            and 0.0 < self.image_scale <= 1.0
+            and type(self.mean) is np.ndarray
+            and type(self.std) is np.ndarray
+            and self.mean.dtype == self.std.dtype == values.dtype == np.dtype(np.float32)
+            and self.mean.shape == self.std.shape == (3,)
+            and np.isfinite(self.mean).all()
+            and np.isfinite(self.std).all()
+            and not self.mean.any()
+            and np.all(self.std == 1.0)
+        )
+        if not identity_normalization:
+            values = (values - self.mean) / np.maximum(self.std, 1e-12)
         return np.transpose(values, (2, 0, 1))[None, ...]
 
     def classify(self, image: Image.Image, person_id: str, crop_id: str) -> PersonClassification:

@@ -61,8 +61,28 @@ class NudeNetYoloV8Decoder:
             if rows.shape[0] and rows.shape[1] > 4
             else None
         )
+        row_indices: range | np.ndarray = range(rows.shape[0])
+        if (
+            rows.dtype == np.float32
+            and class_indices is not None
+            and type(self.confidence_threshold) is float
+            and math.isfinite(self.confidence_threshold)
+        ):
+            # Match scalar Python-float comparisons; keep invalid confidences
+            # in row order so the original loop still owns their errors.
+            confidences = rows[
+                np.arange(rows.shape[0]), class_indices + 4
+            ].astype(np.float64)
+            below_threshold = (
+                np.isfinite(confidences)
+                & (confidences >= 0)
+                & (confidences <= 1)
+                & (confidences < self.confidence_threshold)
+            )
+            row_indices = np.flatnonzero(~below_threshold)
         results: list[DetectorBox] = []
-        for row_index, row in enumerate(rows):
+        for row_index in row_indices:
+            row = rows[row_index]
             class_scores = row[4:]
             class_index = (
                 int(class_indices[row_index])

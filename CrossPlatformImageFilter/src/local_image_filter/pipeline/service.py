@@ -19,7 +19,7 @@ from ..domain.models import (
 )
 from ..geometry import map_crop_box_to_original, merge_detections
 from ..image.crops import crop_person
-from ..image.decode import decode_image
+from ..image.decode import DecodedImage, decode_image
 from ..image.rewrite import rewrite_image
 from ..inference.base import MobileCLIPProtocol, NudeNetProtocol, PersonDetectorProtocol
 from ..policy.engine import PolicyEngine
@@ -59,6 +59,16 @@ class ImageSafetyPipeline:
         }
 
     def analyze(self, content: bytes, mime_type: str, url: str | None = None) -> FilterOutcome:
+        outcome, _ = self._analyze_with_decoded(content, mime_type, url)
+        return outcome
+
+    # Preserve filter_bytes dispatch for custom analyze implementations, including
+    # class-level replacement of the public method.
+    _original_analyze = analyze
+
+    def _analyze_with_decoded(
+        self, content: bytes, mime_type: str, url: str | None = None
+    ) -> tuple[FilterOutcome, DecodedImage | None]:
         content_hash = hashlib.sha256(content).hexdigest()
         cached = self.cache.get(content_hash)
         if cached is not None:
@@ -75,7 +85,7 @@ class ImageSafetyPipeline:
                 response=copy.deepcopy(cached.response),
                 decision=cached.decision,
                 cache_hit=True,
-            )
+            ), None
 
         request_id = str(uuid.uuid4())
         started = perf_counter()
@@ -423,10 +433,18 @@ class ImageSafetyPipeline:
             response=response,
             decision=decision,
             cache_hit=False,
-        )
+        ), decoded
 
     def filter_bytes(self, content: bytes, mime_type: str, url: str | None = None) -> FilterOutcome:
-        outcome = self.analyze(content, mime_type, url)
+        analyze = self.analyze
+        if (
+            getattr(analyze, "__func__", None) is ImageSafetyPipeline._original_analyze
+            and getattr(analyze, "__self__", None) is self
+        ):
+            outcome, decoded = self._analyze_with_decoded(content, mime_type, url)
+        else:
+            outcome = analyze(content, mime_type, url)
+            decoded = None
         rewrite_action: Literal["blur", "replace"]
         if outcome.decision.action == FilterAction.BLUR:
             rewrite_action = "blur"
@@ -435,12 +453,15 @@ class ImageSafetyPipeline:
         else:
             return outcome
         processing = self.settings["processing"]
-        decoded = decode_image(
-            content,
-            maximum_dimension=int(processing["maximum_dimension"]),
-            maximum_total_pixels=int(processing["maximum_total_pixels"]),
-            animated_image_mode=str(processing.get("animated_image_mode", "replace")),
-        )
+        # Analysis cache hits and custom analyze methods do not retain a raster.
+        # A cache miss keeps its read-only analysis image local to this call.
+        if decoded is None:
+            decoded = decode_image(
+                content,
+                maximum_dimension=int(processing["maximum_dimension"]),
+                maximum_total_pixels=int(processing["maximum_total_pixels"]),
+                animated_image_mode=str(processing.get("animated_image_mode", "replace")),
+            )
         replacement, replacement_type = rewrite_image(
             decoded.image,
             decoded.source_format,
