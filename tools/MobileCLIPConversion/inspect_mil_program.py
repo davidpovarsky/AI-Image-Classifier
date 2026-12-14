@@ -50,6 +50,8 @@ def main() -> None:
         "complexGatherOrScatter": [name for name in operations if "gather" in name or "scatter" in name],
         "dynamicMatmulOrAttention": [name for name in dynamic_operation_shapes if "matmul" in name or "attention" in name],
     }
+    manifest = args.model.parent / "MobileCLIP2S2ModelManifest.json"
+    precision = json.loads(manifest.read_text()).get("precision", "unknown") if manifest.is_file() else "unknown"
     result = {
         "model": args.model.name, "specPath": str(spec_path.relative_to(args.model) if args.model.is_dir() else spec_path.name),
         "specificationVersion": spec.specificationVersion,
@@ -58,7 +60,7 @@ def main() -> None:
         "operationCounts": dict(sorted(operations.items())),
         "hasDynamicDimensions": dynamic or bool(dynamic_operation_shapes),
         "dynamicOperationShapes": dynamic_operation_shapes, "suspiciousOperations": suspicious,
-        "intermediatePrecision": "float16 conversion requested; inspect typed MIL values for exceptions",
+        "intermediatePrecision": f"{precision} conversion requested; inspect typed MIL values for exceptions",
     }
     (args.output / "MobileCLIP2S2MILInspection.json").write_text(json.dumps(result, indent=2) + "\n")
     (args.output / "MobileCLIP2S2MILOperations.txt").write_text(

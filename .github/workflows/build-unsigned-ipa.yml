@@ -28,7 +28,7 @@ jobs:
     env:
       APP_MODELS: AI-Image-Classifier/Models
       CHECKPOINT_DIR: .model-cache/mobileclip2-s2
-      CONVERTED_DIR: .model-cache/coreml-mobileclip2-s2
+      CONVERTED_DIR: .model-cache/coreml-mobileclip2-s2-fp32
       MOBILECLIP_COMMIT: aecfb5453d022e9deff12f81a150ea8f35194baa
       OPEN_CLIP_COMMIT: 54c9754a94baacac5b2d9b1c76318078d48912af
 
@@ -85,8 +85,8 @@ jobs:
         with:
           path: |
             .model-cache/mobileclip2-s2
-            .model-cache/coreml-mobileclip2-s2
-          key: mobileclip2-s2-fp16-ios17-${{ runner.os }}-${{ hashFiles('tools/MobileCLIPConversion/**') }}
+            .model-cache/coreml-mobileclip2-s2-fp32
+          key: mobileclip2-s2-fp32-ios17-${{ runner.os }}-${{ hashFiles('tools/MobileCLIPConversion/**') }}
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -144,7 +144,7 @@ jobs:
             rm -rf "$CONVERTED_DIR"
             python tools/MobileCLIPConversion/convert_mobileclip2_s2.py \
               --checkpoint "$CHECKPOINT_DIR/mobileclip2_s2.pt" \
-              --output "$CONVERTED_DIR" 2>&1 \
+              --precision float32 --output "$CONVERTED_DIR" 2>&1 \
               | tee build/build-diagnostics/conversion.log
           else
             echo "Using cached converted model packages" \
@@ -490,7 +490,7 @@ jobs:
             echo "- Model SHA-256: ${model_sha:-unavailable}"
             echo "- Image encoder bytes: ${image_size:-unavailable}"
             echo "- Text encoder bundled: false"
-            echo "- Precision: float16"
+            echo "- Precision: float32"
             echo "- App deployment target: iOS 26.5"
             echo "- Minimum converted model deployment target: iOS17"
             echo "- Export method: torch.jit.trace"

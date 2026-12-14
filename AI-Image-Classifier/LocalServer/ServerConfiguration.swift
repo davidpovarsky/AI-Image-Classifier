@@ -3,6 +3,15 @@ import Foundation
 nonisolated struct LocalServerConfiguration: Sendable {
     static let host = "127.0.0.1"
     static let modelName = "MobileCLIP2-S2"
+    // Downstream apps can bundle a different conversion of the same checkpoint.
+    static let modelPrecision: String = {
+        guard let url = Bundle.main.url(forResource: "MobileCLIP2S2ModelManifest", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let manifest = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let precision = manifest["precision"] as? String else { return "unknown" }
+        return precision
+    }()
+
     static let serverVersion = 6
     static let inferenceMode: InferenceMode = .mobileCLIPPersonClassifier
 

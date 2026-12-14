@@ -158,7 +158,7 @@ actor ImageSafetyPipelineService {
         )
         mobileReport.classifications = classifications
         mobileReport.model = PipelineModelDescriptor(
-            name: LocalServerConfiguration.modelName, version: nil, precision: "float16",
+            name: LocalServerConfiguration.modelName, version: nil, precision: LocalServerConfiguration.modelPrecision,
             computeUnits: (await mobileCLIP.snapshot()).selectedComputeUnits ?? "notSelected",
             embeddingDimension: 512
         )

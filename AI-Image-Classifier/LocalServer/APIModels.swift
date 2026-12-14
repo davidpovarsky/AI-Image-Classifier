@@ -108,7 +108,7 @@ nonisolated enum LocalAPIContract {
             textEncoderBundled: false,
             promptEmbeddingsReady: snapshot.promptEmbeddingsReady,
             selectedComputeUnits: snapshot.selectedComputeUnits,
-            modelPrecision: "float16",
+            modelPrecision: LocalServerConfiguration.modelPrecision,
             humanDetector: "VNDetectHumanRectanglesRequest",
             nudeNet: NudeNetHealthDTO(
                 bundled: true,

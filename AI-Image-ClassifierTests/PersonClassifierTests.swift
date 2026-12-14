@@ -101,7 +101,7 @@ nonisolated final class PersonClassifierTests: XCTestCase {
         XCTAssertEqual(health.serverVersion, 6)
         XCTAssertEqual(health.model, "MobileCLIP2-S2")
         XCTAssertFalse(health.textEncoderBundled)
-        XCTAssertEqual(health.modelPrecision, "float16")
+        XCTAssertEqual(health.modelPrecision, "float32")
     }
 
     func testInvalidToken() {

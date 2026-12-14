@@ -1,14 +1,32 @@
 import CoreGraphics
+import CoreML
 import ImageIO
 import Vision
 
 nonisolated struct HumanDetectionService: Sendable {
     enum DetectionError: Error { case visionFailed }
 
+    #if targetEnvironment(simulator)
+    // Simulator Vision can select an Espresso MPSGraph backend that is absent
+    // from the runtime. Keep the original detector and use each stage's CPU
+    // only when Vision reports it as a supported device.
+    private func configureSimulator(_ request: VNRequest) throws {
+        for (stage, devices) in try request.supportedComputeStageDevices {
+            for case .cpu(let cpu) in devices {
+                request.setComputeDevice(.cpu(cpu), for: stage)
+                break
+            }
+        }
+    }
+    #endif
+
     func detect(in image: CGImage, orientation: CGImagePropertyOrientation) throws -> [HumanDetection] {
         let request = VNDetectHumanRectanglesRequest()
         request.upperBodyOnly = false
         do {
+            #if targetEnvironment(simulator)
+            try configureSimulator(request)
+            #endif
             try VNImageRequestHandler(cgImage: image, orientation: orientation).perform([request])
         } catch {
             throw DetectionError.visionFailed
@@ -25,6 +43,9 @@ nonisolated struct HumanDetectionService: Sendable {
 
     func detectFaces(in image: CGImage, orientation: CGImagePropertyOrientation) throws -> [HumanDetection] {
         let request = VNDetectFaceRectanglesRequest()
+        #if targetEnvironment(simulator)
+        try configureSimulator(request)
+        #endif
         try VNImageRequestHandler(cgImage: image, orientation: orientation).perform([request])
         return (request.results ?? []).map { observation in
             let face = observation.boundingBox

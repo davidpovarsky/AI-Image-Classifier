@@ -221,7 +221,7 @@ final class LocalInferenceServer {
             })
             let response = DiagnosticsStatusDTO(
                 sessionId: session?.sessionID ?? "not-started", state: state, stage: model.stage,
-                model: LocalServerConfiguration.modelName, precision: "float16", deploymentTarget: "iOS26.5",
+                model: LocalServerConfiguration.modelName, precision: LocalServerConfiguration.modelPrecision, deploymentTarget: "iOS26.5",
                 selectedComputeUnits: model.selectedComputeUnits, attempts: model.loadAttempts,
                 logFilesAvailable: session != nil,
                 imageSafetyPipeline: ImageSafetyDiagnosticsStatusDTO(
