@@ -100,7 +100,7 @@ class AnalysisCache:
                 if row is None:
                     return None
                 if now - int(row[0]) > self.ttl_seconds:
-                    connection.execute("DELETE FROM analysis_cache_v2 WHERE cache_key=?", (key,))
+                    self._delete_if_unchanged(connection, key, row)
                     return None
                 try:
                     response = json.loads(row[1])
@@ -119,7 +119,7 @@ class AnalysisCache:
                         ),
                     )
                 except (json.JSONDecodeError, KeyError, TypeError, ValueError):
-                    connection.execute("DELETE FROM analysis_cache_v2 WHERE cache_key=?", (key,))
+                    self._delete_if_unchanged(connection, key, row)
                     return None
                 connection.execute(
                     "UPDATE analysis_cache_v2 SET last_accessed_at=? WHERE cache_key=?",
@@ -127,6 +127,19 @@ class AnalysisCache:
                 )
                 self._remember(key, entry, int(row[0]))
                 return entry
+
+    def _delete_if_unchanged(
+        self, connection: sqlite3.Connection, key: str, row: tuple[int, str, str],
+    ) -> None:
+        # A separate worker can replace the row after the SELECT, even in the same second.
+        connection.execute(
+            """
+            DELETE FROM analysis_cache_v2
+            WHERE cache_key=? AND schema_version=? AND namespace=?
+              AND created_at=? AND response_json=? AND decision_json=?
+            """,
+            (key, SCHEMA_VERSION, self.namespace, *row),
+        )
 
     def put(self, content_hash: str, response: dict[str, Any], decision: FilterDecision) -> None:
         if not self.enabled:

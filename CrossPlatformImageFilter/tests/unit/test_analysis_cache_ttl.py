@@ -1,8 +1,10 @@
 """Memory and persistent cache TTL regressions with a controlled clock."""
 from __future__ import annotations
 
+import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
@@ -34,6 +36,27 @@ class AnalysisCacheTTLTests(unittest.TestCase):
 
     def put(self, cache, key="same", generation=1):
         cache.put(key, {"generation": generation}, self.decision)
+
+    def get_while_refreshing(self, reader, writer):
+        def refresh():
+            self.put(writer, generation=2)
+
+        class RefreshBeforeDelete(sqlite3.Connection):
+            def execute(self, sql, parameters=()):
+                if sql.lstrip().startswith("DELETE FROM analysis_cache_v2"):
+                    refresh()
+                return super().execute(sql, parameters)
+
+        with closing(sqlite3.connect(self.path, factory=RefreshBeforeDelete)) as connection:
+            with patch.object(reader, "_connect", return_value=connection):
+                return reader.get("same")
+
+    def corrupt_response(self):
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            connection.execute(
+                "UPDATE analysis_cache_v2 SET response_json=? WHERE cache_key=?",
+                ("{broken", "one:same"),
+            )
 
     def test_memory_hit_obeys_existing_inclusive_ttl_boundary(self):
         store = self.cache()
@@ -74,6 +97,34 @@ class AnalysisCacheTTLTests(unittest.TestCase):
         self.assertIsNotNone(reader.get("same"))
         self.now = 120
         self.assertIsNone(reader.get("same"))
+
+    def test_expiration_cleanup_preserves_a_concurrent_refresh(self):
+        writer = self.cache()
+        self.put(writer)
+        self.now = 111
+
+        self.assertIsNone(self.get_while_refreshing(self.cache(), writer))
+        refreshed = self.cache().get("same")
+        self.assertIsNotNone(refreshed)
+        self.assertEqual(refreshed.response, {"generation": 2})
+
+    def test_invalid_cleanup_preserves_a_repair_in_the_same_second(self):
+        writer = self.cache()
+        self.put(writer)
+        self.corrupt_response()
+
+        self.assertIsNone(self.get_while_refreshing(self.cache(), writer))
+        refreshed = self.cache().get("same")
+        self.assertIsNotNone(refreshed)
+        self.assertEqual(refreshed.response, {"generation": 2})
+
+    def test_invalid_row_is_removed_when_it_has_not_changed(self):
+        self.put(self.cache())
+        self.corrupt_response()
+
+        reader = self.cache()
+        self.assertIsNone(reader.get("same"))
+        self.assertEqual(reader.stats()["sqliteEntries"], 0)
 
     def test_zero_ttl_has_same_memory_and_sqlite_deadline(self):
         store = self.cache(ttl=0)
