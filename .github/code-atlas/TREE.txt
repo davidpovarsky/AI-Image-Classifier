@@ -1,0 +1,52 @@
+AI-Image-Classifier @ 86f69c78acccaf011a5b043ba99b08af22c17b0d
+.github/
+  workflows/
+    live-activity-bridge.yml
+AI-Image-Classifier/
+  App/
+    AI_Image_ClassifierApp.swift
+  Models/
+    PredictionResult.swift
+  Resources/
+    Assets.xcassets/
+      AccentColor.colorset/
+        Contents.json
+      AppIcon.appiconset/
+        Contents.json
+      Contents.json
+    MLModels/
+      MobileNetV2.mlmodel
+  Services/
+    CameraService.swift
+    CoreMLService.swift
+    SpeechService.swift
+  ViewModels/
+    CameraViewModel.swift
+    ImageRecognitionViewModel.swift
+    VoiceViewModel.swift
+  Views/
+    Helpers/
+      Utilities/
+        ImagePicker.swift
+    CameraView.swift
+    ContentView.swift
+    ImageRecognitionView.swift
+    VoiceView.swift
+AI-Image-Classifier.xcodeproj/
+  xcuserdata/
+    goutam.xcuserdatad/
+      xcschemes/
+        xcschememanagement.plist
+  project.pbxproj
+Screenshots/
+  classification.png
+  ClassificationImagePredictionResultDisplay.png
+  ClassificationImageSelected.png
+  home.png
+  VoiceAssistant.png
+scripts/
+  validate-project-board.sh
+.gitignore
+AGENTS.md
+PROJECT_BOARD.md
+README.md

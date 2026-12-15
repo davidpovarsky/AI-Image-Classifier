@@ -1,0 +1,31 @@
+path	category	comparison	object	mode	bytes
+.github/workflows/live-activity-bridge.yml	בנייה וכלים	ללא התאמה במקור	d9116349937c351b4378e9d34108c6fd451bd762	100644	1337
+.gitignore	אחר	זהה למקור	648d16b97a9db9aac1f6ca2b87b3877736de5457	100644	377
+AGENTS.md	תיעוד וראיות	ללא התאמה במקור	e948ea5599fad49b642580f822096d9d028aafe4	100644	14321
+AI-Image-Classifier.xcodeproj/project.pbxproj	בנייה וכלים	זהה למקור	e137298ab1da817bc5c8ae092896ecae78870726	100644	13038
+AI-Image-Classifier.xcodeproj/xcuserdata/goutam.xcuserdatad/xcschemes/xcschememanagement.plist	בנייה וכלים	זהה למקור	e17aae03a47b0bcdfd24b2b27cfc41762ae9368a	100644	354
+AI-Image-Classifier/App/AI_Image_ClassifierApp.swift	מימוש נוסף	זהה למקור	27aea020f3a9ca9f057c37b91af9b888cf5f463f	100644	258
+AI-Image-Classifier/Models/PredictionResult.swift	מודלים וחוזים	זהה למקור	f4b003cca402c39682d9bd6c749a70952b0f2d2e	100644	444
+AI-Image-Classifier/Resources/Assets.xcassets/AccentColor.colorset/Contents.json	משאבים ותרגום	זהה למקור	eb8789700816459c1e1480e0b34781d9fb78a1ca	100644	123
+AI-Image-Classifier/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json	משאבים ותרגום	זהה למקור	2305880107db52fdcc2a49e2cd1cd14ced699c85	100644	607
+AI-Image-Classifier/Resources/Assets.xcassets/Contents.json	משאבים ותרגום	זהה למקור	73c00596a7fca3f3d4bdd64053b69d86745f9e10	100644	63
+AI-Image-Classifier/Resources/MLModels/MobileNetV2.mlmodel	משאבים ותרגום	זהה למקור	1babf9ced21331225a73f4b935a205e072e28539	100644	24716486
+AI-Image-Classifier/Services/CameraService.swift	שירותים וגישור	זהה למקור	e09675aca3e34af987d03fb863bdca6c13c11a7b	100644	2170
+AI-Image-Classifier/Services/CoreMLService.swift	שירותים וגישור	זהה למקור	bd23eafc03e1bb2c25cef904abe09dfa62bd4bb8	100644	2770
+AI-Image-Classifier/Services/SpeechService.swift	שירותים וגישור	זהה למקור	18c788bc181572645ef2498c0f05c3737a1e33e0	100644	2343
+AI-Image-Classifier/ViewModels/CameraViewModel.swift	מצב ובקרים	זהה למקור	0eaa691b71517e107d74ddf1cea6cf734e09141a	100644	1981
+AI-Image-Classifier/ViewModels/ImageRecognitionViewModel.swift	מצב ובקרים	זהה למקור	d612ec1df7cb787664ffd8a9eb3b52ce11d8e313	100644	1319
+AI-Image-Classifier/ViewModels/VoiceViewModel.swift	מצב ובקרים	זהה למקור	dcb5cdedafa2e51eeb30970c7100aa1092204862	100644	814
+AI-Image-Classifier/Views/CameraView.swift	מסכים ותצוגה	זהה למקור	7b65b2bc3c320a56c17d1d9b9891f4ad3ef4ab5b	100644	2234
+AI-Image-Classifier/Views/ContentView.swift	מסכים ותצוגה	זהה למקור	7c83f99aec8f4afa0199e9b96742d05a4831eb63	100644	1415
+AI-Image-Classifier/Views/Helpers/Utilities/ImagePicker.swift	מסכים ותצוגה	זהה למקור	b35095d647a089ed48f2df474f0ccf920851d123	100644	1238
+AI-Image-Classifier/Views/ImageRecognitionView.swift	מסכים ותצוגה	זהה למקור	e0dd13e0b1902bcf5c775604750226ea4773f837	100644	4329
+AI-Image-Classifier/Views/VoiceView.swift	מסכים ותצוגה	זהה למקור	0e5162a6df99cdb70aa03db4e37469eabae05f81	100644	767
+PROJECT_BOARD.md	תיעוד וראיות	ללא התאמה במקור	720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08	100644	1330
+README.md	תיעוד וראיות	זהה למקור	1455d5d23d02b426ce0059962c2e52b183549cea	100644	4187
+Screenshots/ClassificationImagePredictionResultDisplay.png	משאבים ותרגום	זהה למקור	9e0ce339aa415593fe9b76466f8ddf2b83266fb7	100644	2156368
+Screenshots/ClassificationImageSelected.png	משאבים ותרגום	זהה למקור	33c516f1fbd08aadf8ae5addc7924240fee68e8f	100644	2088388
+Screenshots/VoiceAssistant.png	משאבים ותרגום	זהה למקור	d92017c6bb06f611b9d9bacd367f8a1e9b7525f7	100644	113960
+Screenshots/classification.png	משאבים ותרגום	זהה למקור	19fbc18e2fe4fbdd658a71c977a21c8580f54584	100644	130989
+Screenshots/home.png	משאבים ותרגום	זהה למקור	5996920d537088e0257a313363075220dba54761	100644	137590
+scripts/validate-project-board.sh	בנייה וכלים	ללא התאמה במקור	830231a8479d23b1b6cc86c17317d73b11289f81	100755	500

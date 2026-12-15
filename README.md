@@ -121,3 +121,5 @@ generated model. This is not legal advice.
 ## Desktop image filter
 
 See [CrossPlatformImageFilter](CrossPlatformImageFilter/README.md).
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
