@@ -1,0 +1,205 @@
+path	size	category
+.github/workflows/build-desktop-image-filter.yml	27598	בנייה וכלים
+.github/workflows/build-unsigned-ipa.yml	28375	בנייה וכלים
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/regenerate-nudenet-model.yml	4375	בנייה וכלים
+.gitignore	1185	משאבים ונכסים
+AGENTS.md	17221	תיעוד
+AI-Image-Classifier.xcodeproj/project.pbxproj	19021	בנייה וכלים
+AI-Image-Classifier.xcodeproj/xcuserdata/goutam.xcuserdatad/xcschemes/xcschememanagement.plist	354	בנייה וכלים
+AI-Image-Classifier/App/AI_Image_ClassifierApp.swift	1377	מימוש
+AI-Image-Classifier/Configuration/MobileCLIPPromptConfiguration.swift	1297	מימוש
+AI-Image-Classifier/Configuration/PersonClassifierConfiguration.swift	404	מימוש
+AI-Image-Classifier/LocalServer/APIModels.swift	4191	מודלים וחוזים
+AI-Image-Classifier/LocalServer/HTTPResponse+JSON.swift	1044	מימוש
+AI-Image-Classifier/LocalServer/LocalInferenceServer.swift	17007	מימוש
+AI-Image-Classifier/LocalServer/LocalServerView.swift	4257	מסכים וממשק
+AI-Image-Classifier/LocalServer/ServerConfiguration.swift	1027	מימוש
+AI-Image-Classifier/Models/ImageSafetyModels.swift	6977	מודלים וחוזים
+AI-Image-Classifier/Models/NudeDetection.swift	1638	מודלים וחוזים
+AI-Image-Classifier/Models/NudeNet320n.labels.json	498	מודלים וחוזים
+AI-Image-Classifier/Models/NudeNet320n.mlpackage/Data/com.apple.CoreML/model.mlmodel	121725	מודלים וחוזים
+AI-Image-Classifier/Models/NudeNet320n.mlpackage/Data/com.apple.CoreML/weights/weight.bin	6039528	מודלים וחוזים
+AI-Image-Classifier/Models/NudeNet320n.mlpackage/Manifest.json	617	מודלים וחוזים
+AI-Image-Classifier/Models/PersonClassification.swift	3080	מודלים וחוזים
+AI-Image-Classifier/Models/PredictionResult.swift	444	מודלים וחוזים
+AI-Image-Classifier/Resources/Assets.xcassets/AccentColor.colorset/Contents.json	123	משאבים ונכסים
+AI-Image-Classifier/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json	607	משאבים ונכסים
+AI-Image-Classifier/Resources/Assets.xcassets/Contents.json	63	משאבים ונכסים
+AI-Image-Classifier/Services/CameraService.swift	2511	שירותים וליבה
+AI-Image-Classifier/Services/CoreMLService.swift	6797	שירותים וליבה
+AI-Image-Classifier/Services/DetectionMappingService.swift	1415	שירותים וליבה
+AI-Image-Classifier/Services/DetectionMergeService.swift	3626	שירותים וליבה
+AI-Image-Classifier/Services/DiagnosticLogService.swift	13428	שירותים וליבה
+AI-Image-Classifier/Services/HumanDetectionService.swift	1781	שירותים וליבה
+AI-Image-Classifier/Services/ImageSafetyPipelineService.swift	19105	שירותים וליבה
+AI-Image-Classifier/Services/MobileCLIPService.swift	20903	שירותים וליבה
+AI-Image-Classifier/Services/NudityFilterPolicy.swift	2623	שירותים וליבה
+AI-Image-Classifier/Services/PersonClassificationService.swift	3857	שירותים וליבה
+AI-Image-Classifier/Services/PersonCropService.swift	2271	שירותים וליבה
+AI-Image-Classifier/Services/SpeechService.swift	2343	שירותים וליבה
+AI-Image-Classifier/ViewModels/CameraViewModel.swift	1077	מסכים וממשק
+AI-Image-Classifier/ViewModels/ImageRecognitionViewModel.swift	927	מסכים וממשק
+AI-Image-Classifier/ViewModels/VoiceViewModel.swift	814	מסכים וממשק
+AI-Image-Classifier/Views/CameraView.swift	2228	מסכים וממשק
+AI-Image-Classifier/Views/ContentView.swift	1706	מסכים וממשק
+AI-Image-Classifier/Views/DiagnosticsView.swift	5727	מסכים וממשק
+AI-Image-Classifier/Views/Helpers/Utilities/ImagePicker.swift	1238	מסכים וממשק
+AI-Image-Classifier/Views/ImageRecognitionView.swift	4843	מסכים וממשק
+AI-Image-Classifier/Views/VoiceView.swift	767	מסכים וממשק
+AI-Image-ClassifierTests/PersonClassifierTests.swift	15294	בדיקות
+CLAUDE.md	2957	תיעוד
+CODE_ATLAS.md	8869	תיעוד
+CrossPlatformImageFilter/.gitignore	291	משאבים ונכסים
+CrossPlatformImageFilter/BUILD_REPORT.md	1575	תיעוד
+CrossPlatformImageFilter/LICENSE	1169	משאבים ונכסים
+CrossPlatformImageFilter/MANIFEST.sha256	15573	משאבים ונכסים
+CrossPlatformImageFilter/README.md	5188	תיעוד
+CrossPlatformImageFilter/config/default.toml	3058	בנייה וכלים
+CrossPlatformImageFilter/config/local-capture.toml	23	בנייה וכלים
+CrossPlatformImageFilter/config/mock.toml	85	בנייה וכלים
+CrossPlatformImageFilter/config/policy-balanced.toml	463	בנייה וכלים
+CrossPlatformImageFilter/config/policy-strict.toml	484	בנייה וכלים
+CrossPlatformImageFilter/constraints/runtime.txt	327	תיעוד
+CrossPlatformImageFilter/docs/ARCHITECTURE.md	2913	תיעוד
+CrossPlatformImageFilter/docs/DIAGNOSTICS_SCHEMA.md	2832	תיעוד
+CrossPlatformImageFilter/docs/INTEGRATION_WITH_EXISTING_REPO.md	1195	תיעוד
+CrossPlatformImageFilter/docs/LINUX.md	1184	תיעוד
+CrossPlatformImageFilter/docs/MACOS.md	1079	תיעוד
+CrossPlatformImageFilter/docs/MODELS.md	2794	תיעוד
+CrossPlatformImageFilter/docs/POLICY.md	1321	תיעוד
+CrossPlatformImageFilter/docs/PROXY_LIFECYCLE.md	1444	תיעוד
+CrossPlatformImageFilter/docs/SECURITY_AND_LIMITATIONS.md	1883	תיעוד
+CrossPlatformImageFilter/docs/WINDOWS.md	1607	תיעוד
+CrossPlatformImageFilter/docs/analysis-cache-ttl-validation.md	3996	תיעוד
+CrossPlatformImageFilter/docs/decode-reuse-validation.md	6896	תיעוד
+CrossPlatformImageFilter/docs/decoder-argmax-validation.md	6153	תיעוד
+CrossPlatformImageFilter/docs/decoder-prefilter-validation.md	7598	תיעוד
+CrossPlatformImageFilter/docs/diagnostics-concurrency-validation.md	7062	תיעוד
+CrossPlatformImageFilter/docs/diagnostics-privacy-v5-validation.md	4119	תיעוד
+CrossPlatformImageFilter/docs/diagnostics-test-isolation-v5-validation.md	2660	תיעוד
+CrossPlatformImageFilter/docs/mobileclip-identity-validation.md	6380	תיעוד
+CrossPlatformImageFilter/docs/mobileclip-native-layout-validation.md	7113	תיעוד
+CrossPlatformImageFilter/docs/nudenet-tensor-layout-validation.md	5204	תיעוד
+CrossPlatformImageFilter/models/README.md	1145	תיעוד
+CrossPlatformImageFilter/models/coco_labels.json	888	מודלים וחוזים
+CrossPlatformImageFilter/models/model-sources.json	1798	מודלים וחוזים
+CrossPlatformImageFilter/models/nudenet_labels.json	398	מודלים וחוזים
+CrossPlatformImageFilter/models/runtime-manifest.example.json	820	מודלים וחוזים
+CrossPlatformImageFilter/pyproject.toml	1728	בנייה וכלים
+CrossPlatformImageFilter/scripts/linux/disable-system-proxy.sh	759	מימוש
+CrossPlatformImageFilter/scripts/linux/enable-system-proxy.sh	1686	מימוש
+CrossPlatformImageFilter/scripts/linux/trust-mitm-ca.sh	523	מימוש
+CrossPlatformImageFilter/scripts/macos/disable-system-proxy.sh	914	מימוש
+CrossPlatformImageFilter/scripts/macos/enable-system-proxy.sh	1807	מימוש
+CrossPlatformImageFilter/scripts/macos/remove-mitm-ca.sh	535	מימוש
+CrossPlatformImageFilter/scripts/macos/trust-mitm-ca.sh	635	מימוש
+CrossPlatformImageFilter/scripts/windows/disable-system-proxy.ps1	975	משאבים ונכסים
+CrossPlatformImageFilter/scripts/windows/enable-system-proxy.ps1	1479	משאבים ונכסים
+CrossPlatformImageFilter/scripts/windows/remove-mitm-ca.ps1	785	משאבים ונכסים
+CrossPlatformImageFilter/scripts/windows/start-filter.ps1	1296	משאבים ונכסים
+CrossPlatformImageFilter/scripts/windows/status-filter.ps1	525	משאבים ונכסים
+CrossPlatformImageFilter/scripts/windows/stop-filter.ps1	670	משאבים ונכסים
+CrossPlatformImageFilter/scripts/windows/trust-mitm-ca.ps1	1033	משאבים ונכסים
+CrossPlatformImageFilter/src/local_image_filter/__init__.py	67	מימוש
+CrossPlatformImageFilter/src/local_image_filter/__main__.py	61	מימוש
+CrossPlatformImageFilter/src/local_image_filter/cache/__init__.py	62	מימוש
+CrossPlatformImageFilter/src/local_image_filter/cache/store.py	9130	שירותים וליבה
+CrossPlatformImageFilter/src/local_image_filter/cli.py	12282	מימוש
+CrossPlatformImageFilter/src/local_image_filter/config.py	5961	מימוש
+CrossPlatformImageFilter/src/local_image_filter/diagnostics/__init__.py	71	מימוש
+CrossPlatformImageFilter/src/local_image_filter/diagnostics/logger.py	7836	מימוש
+CrossPlatformImageFilter/src/local_image_filter/domain/__init__.py	399	מימוש
+CrossPlatformImageFilter/src/local_image_filter/domain/models.py	6894	מודלים וחוזים
+CrossPlatformImageFilter/src/local_image_filter/geometry.py	3973	מימוש
+CrossPlatformImageFilter/src/local_image_filter/image/__init__.py	342	מימוש
+CrossPlatformImageFilter/src/local_image_filter/image/crops.py	1235	מימוש
+CrossPlatformImageFilter/src/local_image_filter/image/decode.py	2844	מימוש
+CrossPlatformImageFilter/src/local_image_filter/image/rewrite.py	2880	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/__init__.py	250	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/base.py	945	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/detection_utils.py	966	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/mobileclip.py	6300	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/mock.py	1053	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/model_metadata.py	4155	מודלים וחוזים
+CrossPlatformImageFilter/src/local_image_filter/inference/nudenet.py	2630	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/nudenet_decoder.py	5063	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/onnx_session.py	5978	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/person_detector.py	1508	מימוש
+CrossPlatformImageFilter/src/local_image_filter/inference/yolox_decoder.py	5180	מימוש
+CrossPlatformImageFilter/src/local_image_filter/pipeline/__init__.py	76	מימוש
+CrossPlatformImageFilter/src/local_image_filter/pipeline/service.py	19928	שירותים וליבה
+CrossPlatformImageFilter/src/local_image_filter/pipeline/timing.py	353	מימוש
+CrossPlatformImageFilter/src/local_image_filter/policy/__init__.py	61	מימוש
+CrossPlatformImageFilter/src/local_image_filter/policy/engine.py	3740	שירותים וליבה
+CrossPlatformImageFilter/src/local_image_filter/proxy/__init__.py	29	מימוש
+CrossPlatformImageFilter/src/local_image_filter/proxy/addon.py	5843	מימוש
+CrossPlatformImageFilter/src/local_image_filter/proxy/filters.py	2629	מימוש
+CrossPlatformImageFilter/src/local_image_filter/resources/__init__.py	77	מימוש
+CrossPlatformImageFilter/src/local_image_filter/resources/default.toml	3058	בנייה וכלים
+CrossPlatformImageFilter/src/local_image_filter/runtime/__init__.py	104	שירותים וליבה
+CrossPlatformImageFilter/src/local_image_filter/runtime/container.py	7746	שירותים וליבה
+CrossPlatformImageFilter/tests/fixtures/required_response_fields.json	484	בדיקות
+CrossPlatformImageFilter/tests/integration/test_pipeline_formats.py	3153	בדיקות
+CrossPlatformImageFilter/tests/integration/test_proxy_process.py	4574	בדיקות
+CrossPlatformImageFilter/tests/model/test_adapters.py	5693	בדיקות
+CrossPlatformImageFilter/tests/model/test_decoder_contract.py	11053	בדיקות
+CrossPlatformImageFilter/tests/test_config.py	365	בדיקות
+CrossPlatformImageFilter/tests/test_geometry.py	1267	בדיקות
+CrossPlatformImageFilter/tests/test_pipeline_mock.py	864	בדיקות
+CrossPlatformImageFilter/tests/test_policy.py	1735	בדיקות
+CrossPlatformImageFilter/tests/unit/test_analysis_cache_ttl.py	6428	בדיקות
+CrossPlatformImageFilter/tests/unit/test_config_and_cache.py	3900	בדיקות
+CrossPlatformImageFilter/tests/unit/test_diagnostics_logger.py	11131	בדיקות
+CrossPlatformImageFilter/tests/unit/test_diagnostics_privacy_aliases.py	5025	בדיקות
+CrossPlatformImageFilter/tests/unit/test_geometry_complete.py	3121	בדיקות
+CrossPlatformImageFilter/tests/unit/test_mobileclip_tensor_contiguous.py	4003	בדיקות
+CrossPlatformImageFilter/tests/unit/test_mobileclip_tensor_identity.py	7933	בדיקות
+CrossPlatformImageFilter/tests/unit/test_nudenet_tensor_layout.py	5835	בדיקות
+CrossPlatformImageFilter/tests/unit/test_pipeline_decode_reuse.py	21684	בדיקות
+CrossPlatformImageFilter/tests/unit/test_policy_complete.py	2747	בדיקות
+CrossPlatformImageFilter/tests/unit/test_proxy_and_rewrite.py	2674	בדיקות
+CrossPlatformImageFilter/tools/generate_source_manifest.py	2151	מימוש
+CrossPlatformImageFilter/tools/model_download/acquire_nudenet.py	2360	מודלים וחוזים
+CrossPlatformImageFilter/tools/model_download/acquire_yolox.py	1222	מודלים וחוזים
+CrossPlatformImageFilter/tools/model_export/README.md	1111	תיעוד
+CrossPlatformImageFilter/tools/model_export/build_runtime_manifest.py	5696	מודלים וחוזים
+CrossPlatformImageFilter/tools/model_export/export_mobileclip2_onnx.py	3086	מודלים וחוזים
+CrossPlatformImageFilter/tools/model_export/export_yolox_onnx.py	1312	מודלים וחוזים
+CrossPlatformImageFilter/tools/model_export/mobileclip_contract.py	1776	מודלים וחוזים
+CrossPlatformImageFilter/tools/model_export/real_model_smoke.py	4548	מודלים וחוזים
+CrossPlatformImageFilter/tools/model_export/verify_mobileclip_parity.py	4718	מודלים וחוזים
+CrossPlatformImageFilter/tools/model_export/verify_onnx_models.py	1730	מודלים וחוזים
+CrossPlatformImageFilter/tools/packaging/create_bundle.py	2440	מימוש
+CrossPlatformImageFilter/tools/packaging/wheel_smoke.py	2479	מימוש
+CrossPlatformImageFilter/tools/schema_parity/check_mobileclip_contract.py	1670	מודלים וחוזים
+CrossPlatformImageFilter/tools/schema_parity/check_swift_schema.py	1341	מודלים וחוזים
+EVIDENCE_ARCHIVE.md	1805	תיעוד
+LOCAL_SERVER.md	3738	תיעוד
+PROJECT_BOARD.md	5449	תיעוד
+README.md	5964	תיעוד
+Screenshots/ClassificationImagePredictionResultDisplay.png	2156368	מסכים וממשק
+Screenshots/ClassificationImageSelected.png	2088388	מסכים וממשק
+Screenshots/VoiceAssistant.png	113960	מסכים וממשק
+Screenshots/classification.png	130989	מסכים וממשק
+Screenshots/home.png	137590	מסכים וממשק
+docs/image-safety-api.md	3879	תיעוד
+scripts/test-local-server.sh	2682	מימוש
+scripts/validate-project-board.sh	500	מימוש
+tools/MobileCLIPConversion/MODEL_LICENSE.md	6141	תיעוד
+tools/MobileCLIPConversion/README.md	1754	תיעוד
+tools/MobileCLIPConversion/convert_mobileclip2_s2.py	8781	מימוש
+tools/MobileCLIPConversion/download_model.sh	749	מודלים וחוזים
+tools/MobileCLIPConversion/export_partial_image_encoder.py	2678	מימוש
+tools/MobileCLIPConversion/inspect_mil_program.py	3398	מימוש
+tools/MobileCLIPConversion/model_manifest.json	325	מודלים וחוזים
+tools/MobileCLIPConversion/requirements.txt	138	תיעוד
+tools/MobileCLIPConversion/verify_conversion.py	3679	מימוש
+tools/MobileCLIPConversion/write_manifest.py	513	מימוש
+tools/model_conversion/README.md	1715	תיעוד
+tools/model_conversion/convert_nudenet_320n.py	1971	מודלים וחוזים
+tools/model_conversion/download_model.sh	1023	מודלים וחוזים
+tools/model_conversion/model.sha256	74	מודלים וחוזים
+tools/model_conversion/requirements.txt	99	תיעוד
+tools/model_conversion/validate_committed_model.py	1445	מודלים וחוזים
+tools/model_conversion/verify_model.py	2832	מודלים וחוזים

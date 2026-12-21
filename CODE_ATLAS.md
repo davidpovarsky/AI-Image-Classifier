@@ -1,5 +1,49 @@
 # סיווג תמונות · iOS
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`fix/ios27-mobileclip-mpsgraph-crash`)
+
+- **מאגר:** `davidpovarsky/AI-Image-Classifier` · **ענף:** `fix/ios27-mobileclip-mpsgraph-crash` · **בסיס מסונכרן:** `ef587bb45c29` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `204` · **תיקיות קוד:** `34`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (fix/ios27-mobileclip-mpsgraph-crash)
+
+```text
+  .github/  (4)
+  .gitignore
+  AGENTS.md
+  AI-Image-Classifier/  (40)
+  AI-Image-Classifier.xcodeproj/  (2)
+  AI-Image-ClassifierTests/  (1)
+  CLAUDE.md
+  CODE_ATLAS.md
+  CrossPlatformImageFilter/  (124)
+  EVIDENCE_ARCHIVE.md
+  LOCAL_SERVER.md
+  PROJECT_BOARD.md
+  README.md
+  Screenshots/  (5)
+  docs/  (1)
+  scripts/  (2)
+  tools/  (17)
+```
+
+### התפלגות נתיבים (fix/ios27-mobileclip-mpsgraph-crash)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מימוש | 53 | `AI-Image-Classifier/App/AI_Image_ClassifierApp.swift` · `AI-Image-Classifier/Configuration/MobileCLIPPromptConfiguration.swift` |
+| תיעוד | 38 | `AGENTS.md` · `CLAUDE.md` |
+| מודלים וחוזים | 33 | `AI-Image-Classifier/LocalServer/APIModels.swift` · `AI-Image-Classifier/Models/ImageSafetyModels.swift` |
+| בדיקות | 21 | `AI-Image-ClassifierTests/PersonClassifierTests.swift` · `CrossPlatformImageFilter/tests/fixtures/required_response_fields.json` |
+| שירותים וליבה | 17 | `AI-Image-Classifier/Services/CameraService.swift` · `AI-Image-Classifier/Services/CoreMLService.swift` |
+| מסכים וממשק | 15 | `AI-Image-Classifier/LocalServer/LocalServerView.swift` · `AI-Image-Classifier/ViewModels/CameraViewModel.swift` |
+| משאבים ונכסים | 14 | `.gitignore` · `AI-Image-Classifier/Resources/Assets.xcassets/AccentColor.colorset/Contents.json` |
+| בנייה וכלים | 13 | `.github/workflows/build-desktop-image-filter.yml` · `.github/workflows/build-unsigned-ipa.yml` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
