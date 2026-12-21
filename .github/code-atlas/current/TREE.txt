@@ -1,0 +1,26 @@
+# AI-Image-Classifier · main · bc24f3d1d0 · 34 tracked paths (synced 2026-12-21)
+
+.github/  (2)
+  .github/workflows/  (2)
+.gitignore
+AGENTS.md
+AI-Image-Classifier.xcodeproj/  (2)
+  AI-Image-Classifier.xcodeproj/xcuserdata/  (1)
+    AI-Image-Classifier.xcodeproj/xcuserdata/goutam.xcuserdatad/  (1)
+AI-Image-Classifier/  (17)
+  AI-Image-Classifier/App/  (1)
+  AI-Image-Classifier/Models/  (1)
+  AI-Image-Classifier/Resources/  (4)
+    AI-Image-Classifier/Resources/Assets.xcassets/  (3)
+    AI-Image-Classifier/Resources/MLModels/  (1)
+  AI-Image-Classifier/Services/  (3)
+  AI-Image-Classifier/ViewModels/  (3)
+  AI-Image-Classifier/Views/  (5)
+    AI-Image-Classifier/Views/Helpers/  (1)
+CLAUDE.md
+CODE_ATLAS.md
+EVIDENCE_ARCHIVE.md
+PROJECT_BOARD.md
+README.md
+Screenshots/  (5)
+scripts/  (1)

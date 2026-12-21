@@ -1,5 +1,43 @@
 # סיווג תמונות · iOS
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/AI-Image-Classifier` · **ענף:** `main` · **בסיס מסונכרן:** `bc24f3d1d0cb` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `34` · **תיקיות קוד:** `7`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .github/  (2)
+  .gitignore
+  AGENTS.md
+  AI-Image-Classifier/  (17)
+  AI-Image-Classifier.xcodeproj/  (2)
+  CLAUDE.md
+  CODE_ATLAS.md
+  EVIDENCE_ARCHIVE.md
+  PROJECT_BOARD.md
+  README.md
+  Screenshots/  (5)
+  scripts/  (1)
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מסכים וממשק | 13 | `AI-Image-Classifier/ViewModels/CameraViewModel.swift` · `AI-Image-Classifier/ViewModels/ImageRecognitionViewModel.swift` |
+| תיעוד | 6 | `AGENTS.md` · `CLAUDE.md` |
+| בנייה וכלים | 4 | `.github/workflows/evidence-hygiene-guard.yml` · `.github/workflows/live-activity-bridge.yml` |
+| משאבים ונכסים | 4 | `.gitignore` · `AI-Image-Classifier/Resources/Assets.xcassets/AccentColor.colorset/Contents.json` |
+| שירותים וליבה | 3 | `AI-Image-Classifier/Services/CameraService.swift` · `AI-Image-Classifier/Services/CoreMLService.swift` |
+| מימוש | 2 | `AI-Image-Classifier/App/AI_Image_ClassifierApp.swift` · `scripts/validate-project-board.sh` |
+| מודלים וחוזים | 2 | `AI-Image-Classifier/Models/PredictionResult.swift` · `AI-Image-Classifier/Resources/MLModels/MobileNetV2.mlmodel` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.

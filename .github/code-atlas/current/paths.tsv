@@ -1,0 +1,35 @@
+path	size	category
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/live-activity-bridge.yml	1337	בנייה וכלים
+.gitignore	897	משאבים ונכסים
+AGENTS.md	17221	תיעוד
+AI-Image-Classifier.xcodeproj/project.pbxproj	13038	בנייה וכלים
+AI-Image-Classifier.xcodeproj/xcuserdata/goutam.xcuserdatad/xcschemes/xcschememanagement.plist	354	בנייה וכלים
+AI-Image-Classifier/App/AI_Image_ClassifierApp.swift	258	מימוש
+AI-Image-Classifier/Models/PredictionResult.swift	444	מודלים וחוזים
+AI-Image-Classifier/Resources/Assets.xcassets/AccentColor.colorset/Contents.json	123	משאבים ונכסים
+AI-Image-Classifier/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json	607	משאבים ונכסים
+AI-Image-Classifier/Resources/Assets.xcassets/Contents.json	63	משאבים ונכסים
+AI-Image-Classifier/Resources/MLModels/MobileNetV2.mlmodel	24716486	מודלים וחוזים
+AI-Image-Classifier/Services/CameraService.swift	2170	שירותים וליבה
+AI-Image-Classifier/Services/CoreMLService.swift	2770	שירותים וליבה
+AI-Image-Classifier/Services/SpeechService.swift	2343	שירותים וליבה
+AI-Image-Classifier/ViewModels/CameraViewModel.swift	1981	מסכים וממשק
+AI-Image-Classifier/ViewModels/ImageRecognitionViewModel.swift	1319	מסכים וממשק
+AI-Image-Classifier/ViewModels/VoiceViewModel.swift	814	מסכים וממשק
+AI-Image-Classifier/Views/CameraView.swift	2234	מסכים וממשק
+AI-Image-Classifier/Views/ContentView.swift	1415	מסכים וממשק
+AI-Image-Classifier/Views/Helpers/Utilities/ImagePicker.swift	1238	מסכים וממשק
+AI-Image-Classifier/Views/ImageRecognitionView.swift	4329	מסכים וממשק
+AI-Image-Classifier/Views/VoiceView.swift	767	מסכים וממשק
+CLAUDE.md	2957	תיעוד
+CODE_ATLAS.md	8869	תיעוד
+EVIDENCE_ARCHIVE.md	1242	תיעוד
+PROJECT_BOARD.md	1330	תיעוד
+README.md	4244	תיעוד
+Screenshots/ClassificationImagePredictionResultDisplay.png	2156368	מסכים וממשק
+Screenshots/ClassificationImageSelected.png	2088388	מסכים וממשק
+Screenshots/VoiceAssistant.png	113960	מסכים וממשק
+Screenshots/classification.png	130989	מסכים וממשק
+Screenshots/home.png	137590	מסכים וממשק
+scripts/validate-project-board.sh	500	מימוש
